@@ -28,11 +28,11 @@ An enterprise-grade, modern HTTP, HTTPS, and WebSocket mock server package built
 
 ## Installation
 
-Add `mockforge` to your project's development dependencies:
+Add `mock_http_server` to your project's development dependencies:
 
 ```yaml
 dev_dependencies:
-  mockforge: ^1.0.0
+  mock_http_server: ^1.0.0
 ```
 
 And run:
@@ -50,7 +50,7 @@ Perfect for unit tests where the request-response order is deterministic.
 
 ```dart
 import 'package:http/http.dart' as http;
-import 'package:mockforge/mockforge.dart';
+import 'package:mock_http_server/mock_http_server.dart';
 import 'package:test/test.dart';
 
 void main() async {
@@ -65,9 +65,6 @@ void main() async {
   final response1 = await http.get(Uri.parse(server.url));
   print(response1.body); // {"hello": "world"}
 
-  final response2 = await http.get(Uri.parse(server.url));
-  print(response2.statusCode); // 404
-
   // Assert request details
   final recorded = await server.takeRequest();
   expect(recorded.path, '/');
@@ -81,7 +78,7 @@ void main() async {
 For routing requests dynamically based on paths, parameters, or methods.
 
 ```dart
-import 'package:mockforge/mockforge.dart';
+import 'package:mock_http_server/mock_http_server.dart';
 
 void main() async {
   final server = MockWebServer();
