@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  mockforge:
+    build: .
+    ports:
+      - "8080:8080"
+    restart: always
+    environment:
+      - PORT=8080
+      - HOST=0.0.0.0

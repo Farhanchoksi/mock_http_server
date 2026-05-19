@@ -1,0 +1,14 @@
+# https://dart.dev/guides/libraries/private-files
+
+# Files and directories created by pub
+.dart_tool/
+.packages
+.pub/
+build/
+
+# Avoid committing local lock files for libraries (optional, but standard for packages)
+pubspec.lock
+
+# OS metadata
+.DS_Store
+Thumbs.db

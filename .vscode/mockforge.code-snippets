@@ -1,0 +1,34 @@
+{
+  "Fluent Mock Response": {
+    "prefix": "mresp",
+    "body": [
+      "MockResponse()",
+      "  .setStatusCode(${1:200})",
+      "  .setHeader('Content-Type', 'application/json')",
+      "  .setBody('{\"${2:key}\": \"${3:value}\"}')"
+    ],
+    "description": "Constructs a fluent MockForge MockResponse."
+  },
+  "WebSocket Connection Hook": {
+    "prefix": "mws",
+    "body": [
+      "server.webSocketHandler.register('/${1:path}', (connection) {",
+      "  connection.send('${2:Welcome}');",
+      "  connection.addAutoReplyString('${3:ping}', '${4:pong}');",
+      "  connection.stream.listen((message) {",
+      "    ${5:// Handle message}",
+      "  });",
+      "});"
+    ],
+    "description": "Sets up a WebSocket path handler with automated reply hooks."
+  },
+  "Router GET Route": {
+    "prefix": "mget",
+    "body": [
+      "router.get('/${1:path}', (request) {",
+      "  return MockResponse().setBody('{\"status\": \"${2:OK}\"}');",
+      "});"
+    ],
+    "description": "Registers a dynamic RouteDispatcher GET route."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MockForge Example CLI",
+      "request": "launch",
+      "type": "dart",
+      "program": "example/example.dart"
+    },
+    {
+      "name": "MockForge Test Suite",
+      "request": "launch",
+      "type": "dart",
+      "program": "test/mockforge_test.dart"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: mockforge
+description: A modern, enterprise-grade HTTP, HTTPS, and WebSocket mock server package for Dart and Flutter. Support queue-based matching, path/regex routing, middleware, delay/bandwidth simulation, GraphQL operation matching, and chunked SSE streaming.
+version: 1.0.0
+homepage: https://github.com/Farhanchoksi/mockforge
+repository: https://github.com/Farhanchoksi/mockforge
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  meta: ^1.11.0
+  args: ^2.4.2
+  dio: ^5.4.0
+  chopper: ^7.4.0
+  graphql: ^5.2.0-beta.7
+  test: ^1.24.0
+
+executables:
+  mockforge: mockforge
+
+dev_dependencies:
+  http: ^1.2.0
+  web_socket_channel: ^2.4.1
+  lints: ^3.0.0
