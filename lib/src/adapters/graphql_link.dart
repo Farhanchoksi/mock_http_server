@@ -3,14 +3,14 @@ import '../core/mock_web_server.dart';
 
 /// A custom GraphQL [Link] that transparently intercepts requests
 /// and routes all GraphQL client queries to the active [MockWebServer].
-class MockForgeLink extends Link {
+class MockHttpServerGraphqlLink extends Link {
   /// The MockWebServer reference to route network calls to.
   final MockWebServer server;
 
   late final HttpLink _httpLink;
 
-  /// Creates a [MockForgeLink].
-  MockForgeLink(this.server) {
+  /// Creates a [MockHttpServerGraphqlLink].
+  MockHttpServerGraphqlLink(this.server) {
     _httpLink = HttpLink(server.url);
   }
 

@@ -7,7 +7,7 @@ import 'middleware.dart';
 
 /// A middleware that prints incoming requests and outgoing responses
 /// with gorgeous ANSI colored console formats.
-class LoggingMiddleware extends MockForgeMiddleware {
+class LoggingMiddleware extends MockHttpServerMiddleware {
   /// Whether to print request headers along with the path.
   final bool printHeaders;
 

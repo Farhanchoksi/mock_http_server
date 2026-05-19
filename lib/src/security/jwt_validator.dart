@@ -4,7 +4,7 @@ import '../models/mock_response.dart';
 import '../models/recorded_request.dart';
 
 /// Decodes and validates JWT (JSON Web Tokens) expiration and header formatting.
-class JwtValidator extends MockForgeMiddleware {
+class JwtValidator extends MockHttpServerMiddleware {
   /// Custom issuer validation (optional).
   final String? expectedIssuer;
 

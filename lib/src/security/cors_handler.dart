@@ -3,7 +3,7 @@ import '../models/mock_response.dart';
 import '../models/recorded_request.dart';
 
 /// Pre-built CORS (Cross-Origin Resource Sharing) middleware handler.
-class CorsHandler extends MockForgeMiddleware {
+class CorsHandler extends MockHttpServerMiddleware {
   /// Whitelisted origins. Defaults to '*' (allow all).
   final List<String> allowedOrigins;
 

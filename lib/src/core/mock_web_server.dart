@@ -32,7 +32,7 @@ class MockWebServer {
   final Queue<Completer<RecordedRequest>> _requestCompleters = Queue();
   int _requestCountTaken = 0;
 
-  final List<MockForgeMiddleware> _middlewares = [];
+  final List<MockHttpServerMiddleware> _middlewares = [];
   late final WebSocketHandler _webSocketHandler;
 
   /// Debug mode turns on pretty colored console logging.
@@ -101,13 +101,13 @@ class MockWebServer {
     queue.defaultResponse = response;
   }
 
-  /// Registers a [MockForgeMiddleware] on the server.
-  void addMiddleware(MockForgeMiddleware middleware) {
+  /// Registers a [MockHttpServerMiddleware] on the server.
+  void addMiddleware(MockHttpServerMiddleware middleware) {
     _middlewares.add(middleware);
   }
 
-  /// Removes a registered [MockForgeMiddleware].
-  void removeMiddleware(MockForgeMiddleware middleware) {
+  /// Removes a registered [MockHttpServerMiddleware].
+  void removeMiddleware(MockHttpServerMiddleware middleware) {
     _middlewares.remove(middleware);
   }
 

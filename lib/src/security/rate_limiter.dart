@@ -4,7 +4,7 @@ import '../models/mock_response.dart';
 import '../models/recorded_request.dart';
 
 /// Implements a simple token-bucket rate limiter.
-class RateLimiter extends MockForgeMiddleware {
+class RateLimiter extends MockHttpServerMiddleware {
   /// Maximum bucket size (allowable burst).
   final int maxRequests;
 

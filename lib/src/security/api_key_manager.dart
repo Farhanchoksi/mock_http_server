@@ -3,7 +3,7 @@ import '../models/mock_response.dart';
 import '../models/recorded_request.dart';
 
 /// Manages registered API Keys and enforces authorization scopes.
-class ApiKeyManager extends MockForgeMiddleware {
+class ApiKeyManager extends MockHttpServerMiddleware {
   /// Custom HTTP header field carrying the API Key. Defaults to `X-API-KEY`.
   final String keyHeaderName;
 

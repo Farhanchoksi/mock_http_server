@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:mockforge/mockforge.dart';
+import 'package:mock_http_server/mock_http_server.dart';
 
 void main() async {
   print('Starting MockForge Demo Server...');
@@ -21,7 +21,7 @@ void main() async {
   server.dispatcher = router;
 
   // Endpoint: Basic GET
-  router.get('/api/status', (request) {
+  router.get('/api/status', (RecordedRequest request) {
     return MockResponse()
         .setStatusCode(200)
         .setHeader('Content-Type', 'application/json')
@@ -29,7 +29,7 @@ void main() async {
   });
 
   // Endpoint: Dynamic Route Parameters
-  router.get('/api/users/:id', (request) {
+  router.get('/api/users/:id', (RecordedRequest request) {
     final params = request.pathParameters('/api/users/:id');
     final userId = params['id'] ?? 'unknown';
     return MockResponse()
@@ -39,7 +39,7 @@ void main() async {
   });
 
   // Endpoint: Network Simulation (Delay + Throttling)
-  router.get('/api/download', (request) {
+  router.get('/api/download', (RecordedRequest request) {
     final largeString = 'A' * 50000; // 50 KB of data
     return MockResponse()
         .setStatusCode(200)
@@ -50,7 +50,7 @@ void main() async {
   });
 
   // Endpoint: Server-Sent Events (SSE)
-  router.get('/api/events', (request) {
+  router.get('/api/events', (RecordedRequest request) {
     final controller = StreamController<SseEvent>();
     int counter = 0;
 
@@ -72,14 +72,14 @@ void main() async {
   });
 
   // 4. WebSocket setup
-  server.webSocketHandler.register('/ws/chat', (connection) {
+  server.webSocketHandler.register('/ws/chat', (MockWebSocketConnection connection) {
     print('WebSocket client connected!');
     connection.send('Welcome to MockForge chat!');
 
     // Echo back messages or auto reply
     connection.addAutoReplyString('ping', 'pong');
     
-    connection.stream.listen((message) {
+    connection.stream.listen((dynamic message) {
       print('WebSocket received: $message');
       if (message != 'ping') {
         connection.send('Echo: $message');

@@ -1,9 +1,9 @@
-# MockForge
+# MockHttpServer
 
 **Created and Maintained by Farhan Choksi**
 
-[![MockForge CI](https://github.com/Farhanchoksi/mockforge/actions/workflows/ci.yml/badge.svg)](https://github.com/Farhanchoksi/mockforge/actions/workflows/ci.yml)
-[![pub package](https://img.shields.io/pub/v/mockforge.svg)](https://pub.dev/packages/mockforge)
+[![MockHttpServer CI](https://github.com/Farhanchoksi/mock_http_server/actions/workflows/ci.yml/badge.svg)](https://github.com/Farhanchoksi/mock_http_server)
+[![pub package](https://img.shields.io/pub/v/mock_http_server.svg)](https://pub.dev/packages/mock_http_server)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 An enterprise-grade, modern HTTP, HTTPS, and WebSocket mock server package built for Dart 3 and Flutter. Inspired by Square's MockWebServer and `mock_web_server`, redesigned with robust modern Dart APIs, full null safety, extensible route dispatchers, middleware systems, and advanced network simulation utilities.
@@ -202,4 +202,4 @@ Explore comprehensive usage examples in the `example/` folder, which highlights 
 
 ## License
 
-MockForge is licensed under the MIT License. See [LICENSE](LICENSE) for more information.
+MockHttpServer is licensed under the MIT License. See [LICENSE](LICENSE) for more information.

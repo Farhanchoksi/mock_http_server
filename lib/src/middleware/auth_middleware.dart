@@ -6,7 +6,7 @@ import 'middleware.dart';
 
 /// A middleware that validates incoming requests.
 /// Halts the pipeline with a `401 Unauthorized` response if validation fails.
-class AuthMiddleware extends MockForgeMiddleware {
+class AuthMiddleware extends MockHttpServerMiddleware {
   /// Custom validation logic. Returns `true` if the request is authorized.
   final bool Function(RecordedRequest request) validator;
 

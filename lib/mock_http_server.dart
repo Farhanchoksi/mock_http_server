@@ -1,6 +1,6 @@
 /// An enterprise-grade, modern HTTP, HTTPS, and WebSocket mock server package
 /// designed for Dart and Flutter testing suites.
-library mockforge;
+library mock_http_server;
 
 export 'src/core/mock_web_server.dart';
 export 'src/dispatcher/dispatcher.dart';

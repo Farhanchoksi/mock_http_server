@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:mockforge/mockforge.dart';
+import 'package:mock_http_server/mock_http_server.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 void main() async {

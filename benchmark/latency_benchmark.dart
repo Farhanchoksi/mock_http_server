@@ -1,5 +1,5 @@
 import 'package:http/http.dart' as http;
-import 'package:mockforge/mockforge.dart';
+import 'package:mock_http_server/mock_http_server.dart';
 
 void main() async {
   print('=== Running MockForge Latency Benchmark ===');

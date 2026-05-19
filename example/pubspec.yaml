@@ -1,11 +1,11 @@
-name: mockforge_example
-description: Demonstrates how to utilize mockforge mock server capabilities in Dart/Flutter.
+name: mock_http_server_example
+description: Demonstrates how to utilize mock_http_server mock server capabilities in Dart/Flutter.
 publish_to: none
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
 dependencies:
-  mockforge:
+  mock_http_server:
     path: ../
   http: ^1.2.0

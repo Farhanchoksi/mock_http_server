@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:http/http.dart' as http;
-import 'package:mockforge/mockforge.dart';
+import 'package:mock_http_server/mock_http_server.dart';
 import 'package:test/test.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -569,7 +569,7 @@ void main() {
 
     test('Dio Interceptor client adapter redirection', () async {
       final dio = Dio();
-      dio.httpClientAdapter = MockForgeDioAdapter(server);
+      dio.httpClientAdapter = MockHttpServerDioAdapter(server);
       server.enqueue(MockResponse().setStatusCode(200).setBody('Redirection OK'));
 
       final res = await dio.get<String>('https://some-remote-api.com/users');

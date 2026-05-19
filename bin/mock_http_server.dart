@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:args/args.dart';
-import 'package:mockforge/mockforge.dart';
+import 'package:mock_http_server/mock_http_server.dart';
 
 void main(List<String> arguments) async {
   final parser = ArgParser();
@@ -11,7 +11,7 @@ void main(List<String> arguments) async {
     ..addOption('port', abbr: 'p', defaultsTo: '8080', help: 'Target port bind allocation.')
     ..addOption('host', abbr: 'h', defaultsTo: 'localhost', help: 'Loopback interface mapping.')
     ..addFlag('cors', defaultsTo: true, help: 'Automatically enable standard CORS preflight headers.')
-    ..addFlag('dashboard', defaultsTo: true, help: 'Serve gorgeous glassmorphism UI console at /mockforge/dashboard.');
+    ..addFlag('dashboard', defaultsTo: true, help: 'Serve gorgeous glassmorphism UI console at /mock_http_server/dashboard.');
 
   parser.addCommand('start', startParser);
 
@@ -55,14 +55,14 @@ void main(List<String> arguments) async {
 
 void _printUsage(ArgParser parser) {
   print('=========================================');
-  print('         MockForge CLI Installer         ');
+  print('       MockHttpServer CLI Installer       ');
   print('=========================================');
-  print('Usage: mockforge <command> [arguments]\n');
+  print('Usage: mock_http_server <command> [arguments]\n');
   print('Available Commands:');
   print('  start     Boots an active server instance with dashboard endpoints.');
   print('  replay    Restores a recording directly from a HAR session file.');
   print('  generate  Generates and registers routes from OpenAPI specifications.\n');
-  print('Run "mockforge <command> --help" to view parameter descriptions.');
+  print('Run "mock_http_server <command> --help" to view parameter descriptions.');
 }
 
 Future<void> _runStart(ArgResults opts) async {
@@ -83,21 +83,21 @@ Future<void> _runStart(ArgResults opts) async {
     MockResponse()
         .setStatusCode(200)
         .setHeader('Content-Type', 'application/json')
-        .setBody('{"message": "Welcome to MockForge Standalone Server", "observability": "/mockforge/dashboard"}'),
+        .setBody('{"message": "Welcome to MockHttpServer Standalone Server", "observability": "/mock_http_server/dashboard"}'),
   );
 
   await server.start(host: host, port: port);
   print('=========================================');
-  print('🚀 MockForge active loopback running!');
+  print('🚀 MockHttpServer active loopback running!');
   print('🔗 Base Server: ${server.url}');
   if (dashboard) {
-    print('📊 Dashboard:  ${server.url}mockforge/dashboard');
+    print('📊 Dashboard:  ${server.url}mock_http_server/dashboard');
   }
   print('=========================================');
   print('Press Ctrl+C to gracefully shutdown...');
 
   await ProcessSignal.sigint.watch().first;
-  print('\nShutting down MockForge server...');
+  print('\nShutting down MockHttpServer server...');
   await server.shutdown();
   exit(0);
 }

@@ -5,7 +5,7 @@ import '../core/mock_web_server.dart';
 
 /// A custom Dio [HttpClientAdapter] that transparently intercepts requests
 /// and routes relative or loopback API calls to the active [MockWebServer].
-class MockForgeDioAdapter implements HttpClientAdapter {
+class MockHttpServerDioAdapter implements HttpClientAdapter {
   /// The MockWebServer reference to route network calls to.
   final MockWebServer server;
 
@@ -14,8 +14,8 @@ class MockForgeDioAdapter implements HttpClientAdapter {
   
   final HttpClientAdapter _delegate = IOHttpClientAdapter();
 
-  /// Creates a [MockForgeDioAdapter].
-  MockForgeDioAdapter(this.server, {this.redirectAll = true});
+  /// Creates a [MockHttpServerDioAdapter].
+  MockHttpServerDioAdapter(this.server, {this.redirectAll = true});
 
   @override
   Future<ResponseBody> fetch(

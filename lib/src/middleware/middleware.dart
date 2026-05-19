@@ -6,9 +6,9 @@ import '../models/recorded_request.dart';
 /// Base abstract class for defining server middlewares.
 /// Middlewares intercept incoming requests and outgoing responses, allowing modifications or
 /// short-circuiting the request pipeline.
-abstract class MockForgeMiddleware {
-  /// Creates a [MockForgeMiddleware].
-  const MockForgeMiddleware();
+abstract class MockHttpServerMiddleware {
+  /// Creates a [MockHttpServerMiddleware].
+  const MockHttpServerMiddleware();
 
   /// Invoked before the server dispatcher processes the [request].
   /// Returns the request (possibly modified) to proceed, or throws a [MiddlewareResponseException]
