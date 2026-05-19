@@ -8,11 +8,12 @@ import '../models/recorded_request.dart';
 /// and helper methods to configure message-triggered auto-replies.
 class MockWebSocketConnection {
   final WebSocket _socket;
-  
+
   /// The HTTP request that initiated the handshake upgrade.
   final RecordedRequest handshakeRequest;
 
-  final StreamController<dynamic> _incomingController = StreamController<dynamic>.broadcast();
+  final StreamController<dynamic> _incomingController =
+      StreamController<dynamic>.broadcast();
   final List<dynamic> _receivedMessages = [];
   final List<dynamic Function(dynamic message)> _autoReplyRules = [];
 

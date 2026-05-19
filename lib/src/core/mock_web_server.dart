@@ -77,7 +77,8 @@ class MockWebServer {
   String get url {
     final s = _server;
     if (s == null) {
-      throw ServerLifecycleException('Server is not running. Start the server first.');
+      throw ServerLifecycleException(
+          'Server is not running. Start the server first.');
     }
     final scheme = _isSecure ? 'https' : 'http';
     return '$scheme://${s.address.host}:${s.port}/';
@@ -122,7 +123,8 @@ class MockWebServer {
     SecurityContext? securityContext,
   }) async {
     if (_server != null) {
-      throw ServerLifecycleException('Server is already running on port ${_server!.port}');
+      throw ServerLifecycleException(
+          'Server is already running on port ${_server!.port}');
     }
 
     dynamic bindAddress = InternetAddress.loopbackIPv4;
@@ -159,7 +161,8 @@ class MockWebServer {
         },
       );
     } catch (e) {
-      throw ServerLifecycleException('Failed to bind server to $bindAddress:$port', e);
+      throw ServerLifecycleException(
+          'Failed to bind server to $bindAddress:$port', e);
     }
   }
 
@@ -173,7 +176,8 @@ class MockWebServer {
     // Resolve any pending takeRequest completers with an exception
     while (_requestCompleters.isNotEmpty) {
       _requestCompleters.removeFirst().completeError(
-            const ServerLifecycleException('Server was shutdown while waiting for request.'),
+            const ServerLifecycleException(
+                'Server was shutdown while waiting for request.'),
           );
     }
 
@@ -293,7 +297,8 @@ class MockWebServer {
 
       // 6. Run After Response Middlewares
       for (final middleware in _middlewares.reversed) {
-        mockResponse = await middleware.onResponse(recordedRequest, mockResponse);
+        mockResponse =
+            await middleware.onResponse(recordedRequest, mockResponse);
       }
 
       // 7. Record the completed request
@@ -308,7 +313,8 @@ class MockWebServer {
 
       // 9. Process WebSocket Upgrade
       if (mockResponse.isWebSocketUpgrade) {
-        await _webSocketHandler.handleUpgrade(request, recordedRequest, mockResponse);
+        await _webSocketHandler.handleUpgrade(
+            request, recordedRequest, mockResponse);
         return;
       }
 
@@ -318,7 +324,7 @@ class MockWebServer {
       metrics.recordResponse(mockResponse.statusCode, stopwatch.elapsed);
     } catch (e) {
       if (debug) print('Error handling request: $e');
-      
+
       // Attempt to return error if not upgraded or closed
       try {
         if (e is MiddlewareResponseException) {
@@ -332,7 +338,8 @@ class MockWebServer {
           request.response.write('{"error": "${e.toString()}"}');
           await request.response.close();
           stopwatch.stop();
-          metrics.recordResponse(HttpStatus.internalServerError, stopwatch.elapsed);
+          metrics.recordResponse(
+              HttpStatus.internalServerError, stopwatch.elapsed);
         }
       } catch (_) {
         // Suppress secondary socket errors during close
@@ -347,7 +354,8 @@ class MockWebServer {
     }
   }
 
-  Future<void> _writeResponse(HttpRequest request, MockResponse mockResponse) async {
+  Future<void> _writeResponse(
+      HttpRequest request, MockResponse mockResponse) async {
     final response = request.response;
 
     // Apply delay latency simulation
@@ -376,7 +384,8 @@ class MockWebServer {
     }
 
     if (mockResponse.throttleBandwidth != null) {
-      stream = stream.transform(ThrottledStreamTransformer(mockResponse.throttleBandwidth!));
+      stream = stream.transform(
+          ThrottledStreamTransformer(mockResponse.throttleBandwidth!));
     }
 
     await response.addStream(stream);

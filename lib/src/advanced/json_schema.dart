@@ -10,7 +10,7 @@ class JsonSchemaValidator {
   /// Populates [errors] with descriptive messages upon failures.
   bool validate(Map<String, dynamic> data, {List<String>? errors}) {
     final list = errors ?? <String>[];
-    
+
     // Check Required Fields
     final requiredFields = schema['required'] as List?;
     if (requiredFields != null) {
@@ -33,7 +33,8 @@ class JsonSchemaValidator {
         final expectedType = rules['type'] as String?;
         if (expectedType != null) {
           if (!_checkType(val, expectedType)) {
-            list.add('Field "$key" has type ${val.runtimeType}, expected "$expectedType"');
+            list.add(
+                'Field "$key" has type ${val.runtimeType}, expected "$expectedType"');
           }
         }
       });

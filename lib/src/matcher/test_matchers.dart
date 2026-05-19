@@ -8,7 +8,8 @@ import 'request_matcher.dart';
 Future<void> expectRequest(MockWebServer server, RequestMatcher matcher) async {
   final request = server.peekRequest();
   if (request == null) {
-    throw TestFailure('Assertion Failed: No request was recorded by the server.');
+    throw TestFailure(
+        'Assertion Failed: No request was recorded by the server.');
   }
   if (!matcher.matches(request)) {
     throw TestFailure(
@@ -21,11 +22,13 @@ Future<void> expectRequest(MockWebServer server, RequestMatcher matcher) async {
 }
 
 /// Dynamic structural check validating matching key-values inside raw JSON payloads.
-void expectJsonBody(RecordedRequest request, Map<String, dynamic> expectedJson) {
+void expectJsonBody(
+    RecordedRequest request, Map<String, dynamic> expectedJson) {
   try {
     final bodyNormalized = request.bodyAsJson;
     if (bodyNormalized is! Map) {
-      throw TestFailure('Assertion Failed: Body payload is not a JSON Map structure.');
+      throw TestFailure(
+          'Assertion Failed: Body payload is not a JSON Map structure.');
     }
 
     expectedJson.forEach((key, val) {
@@ -40,7 +43,8 @@ void expectJsonBody(RecordedRequest request, Map<String, dynamic> expectedJson) 
     });
   } catch (e) {
     if (e is TestFailure) rethrow;
-    throw TestFailure('Assertion Failed: Failed to parse body payload as JSON: $e');
+    throw TestFailure(
+        'Assertion Failed: Failed to parse body payload as JSON: $e');
   }
 }
 

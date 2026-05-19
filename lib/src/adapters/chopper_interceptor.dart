@@ -12,15 +12,20 @@ class MockHttpServerChopperInterceptor implements Interceptor {
   const MockHttpServerChopperInterceptor(this.server);
 
   @override
-  FutureOr<Response<BodyType>> intercept<BodyType>(Chain<BodyType> chain) async {
+  FutureOr<Response<BodyType>> intercept<BodyType>(
+      Chain<BodyType> chain) async {
     final originalUri = chain.request.url;
     Request request = chain.request;
-    
+
     // Redirect relative path routes or localhost calls to the mock server URL
-    if (!originalUri.isAbsolute || originalUri.host == 'localhost' || originalUri.host == '127.0.0.1') {
-      final cleanPath = originalUri.path.startsWith('/') ? originalUri.path.substring(1) : originalUri.path;
+    if (!originalUri.isAbsolute ||
+        originalUri.host == 'localhost' ||
+        originalUri.host == '127.0.0.1') {
+      final cleanPath = originalUri.path.startsWith('/')
+          ? originalUri.path.substring(1)
+          : originalUri.path;
       final query = originalUri.hasQuery ? '?${originalUri.query}' : '';
-      
+
       final newUrl = Uri.parse('${server.url}$cleanPath$query');
       request = request.copyWith(uri: newUrl);
     }

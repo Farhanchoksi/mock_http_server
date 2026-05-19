@@ -3,7 +3,8 @@ import 'dart:math';
 
 /// A [StreamTransformer] that throttles byte streams (List of integers)
 /// to simulate custom network bandwidth (e.g. 56 Kbps, slow 3G).
-class ThrottledStreamTransformer extends StreamTransformerBase<List<int>, List<int>> {
+class ThrottledStreamTransformer
+    extends StreamTransformerBase<List<int>, List<int>> {
   /// The maximum number of bytes allowed to pass through per second.
   final int bytesPerSecond;
 
@@ -32,14 +33,16 @@ class ThrottledStreamTransformer extends StreamTransformerBase<List<int>, List<i
 
               final int remaining = data.length - offset;
               final int subChunkSize = min(subChunkSizeLimit, remaining);
-              final List<int> subChunk = data.sublist(offset, offset + subChunkSize);
+              final List<int> subChunk =
+                  data.sublist(offset, offset + subChunkSize);
 
               // Calculate required delay for this sub-chunk
               // Formula: delaySeconds = bytes / bytesPerSecond
               final double delayMs = (subChunkSize / bytesPerSecond) * 1000.0;
 
               if (delayMs > 0) {
-                await Future<void>.delayed(Duration(microseconds: (delayMs * 1000).round()));
+                await Future<void>.delayed(
+                    Duration(microseconds: (delayMs * 1000).round()));
               }
 
               controller.add(subChunk);

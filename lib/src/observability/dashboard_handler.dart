@@ -8,7 +8,8 @@ class DashboardHandler {
   DashboardHandler._();
 
   /// Formats dashboard HTML content injected with live server metadata.
-  static MockResponse render(MockWebServer server, Map<String, dynamic> metrics) {
+  static MockResponse render(
+      MockWebServer server, Map<String, dynamic> metrics) {
     final recorded = server.peekRequest();
     final recentRequest = recorded != null
         ? {

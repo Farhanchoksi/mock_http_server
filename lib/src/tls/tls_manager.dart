@@ -17,7 +17,7 @@ class TlsManager {
   }) {
     try {
       final context = SecurityContext.defaultContext;
-      
+
       // Load certificate chain
       final certBytes = utf8.encode(certificateChainPem);
       context.useCertificateChainBytes(certBytes);

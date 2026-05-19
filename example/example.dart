@@ -12,7 +12,7 @@ void main() async {
 
   // 2. Register Logging and Auth Middleware
   server.addMiddleware(const LoggingMiddleware(printHeaders: true));
-  
+
   // Set up API Key protection on requests
   server.addMiddleware(AuthMiddleware.apiKey('X-Api-Key', 'secret-key-123'));
 
@@ -72,13 +72,14 @@ void main() async {
   });
 
   // 4. WebSocket setup
-  server.webSocketHandler.register('/ws/chat', (MockWebSocketConnection connection) {
+  server.webSocketHandler.register('/ws/chat',
+      (MockWebSocketConnection connection) {
     print('WebSocket client connected!');
     connection.send('Welcome to MockForge chat!');
 
     // Echo back messages or auto reply
     connection.addAutoReplyString('ping', 'pong');
-    
+
     connection.stream.listen((dynamic message) {
       print('WebSocket received: $message');
       if (message != 'ping') {
@@ -98,31 +99,36 @@ void main() async {
   try {
     // Client Request: Basic Status
     print('\n[Client] Fetching Status...');
-    final statusRes = await client.get(Uri.parse('${server.url}api/status'), headers: commonHeaders);
-    print('[Client] Status code: ${statusRes.statusCode}, body: ${statusRes.body}');
+    final statusRes = await client.get(Uri.parse('${server.url}api/status'),
+        headers: commonHeaders);
+    print(
+        '[Client] Status code: ${statusRes.statusCode}, body: ${statusRes.body}');
 
     // Client Request: Path Parameters
     print('\n[Client] Fetching User 42...');
-    final userRes = await client.get(Uri.parse('${server.url}api/users/42'), headers: commonHeaders);
+    final userRes = await client.get(Uri.parse('${server.url}api/users/42'),
+        headers: commonHeaders);
     print('[Client] User body: ${userRes.body}');
 
     // Client Request: Throttling simulation
     print('\n[Client] Initiating throttled download...');
     final stopwatch = Stopwatch()..start();
-    final downloadRes = await client.get(Uri.parse('${server.url}api/download'), headers: commonHeaders);
+    final downloadRes = await client.get(Uri.parse('${server.url}api/download'),
+        headers: commonHeaders);
     stopwatch.stop();
-    print('[Client] Downloaded ${downloadRes.body.length} bytes in ${stopwatch.elapsed.inSeconds} seconds.');
+    print(
+        '[Client] Downloaded ${downloadRes.body.length} bytes in ${stopwatch.elapsed.inSeconds} seconds.');
 
     // Client Request: SSE Events Stream
     print('\n[Client] Reading SSE Event Stream...');
-    final request = http.Request('GET', Uri.parse('${server.url}api/events'))..headers.addAll(commonHeaders);
+    final request = http.Request('GET', Uri.parse('${server.url}api/events'))
+      ..headers.addAll(commonHeaders);
     final response = await client.send(request);
     await response.stream.transform(utf8.decoder).listen((line) {
       if (line.trim().isNotEmpty) {
         print('[Client SSE] $line');
       }
     }).asFuture<void>();
-
   } finally {
     client.close();
     print('\nShutting down MockForge Server...');

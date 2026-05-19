@@ -7,7 +7,8 @@ import '../models/recorded_request.dart';
 import 'websocket_message.dart';
 
 /// Handler type invoked when a client successfully connects over WebSockets.
-typedef WebSocketConnectionHandler = void Function(MockWebSocketConnection connection);
+typedef WebSocketConnectionHandler = void Function(
+    MockWebSocketConnection connection);
 
 /// Manages and routes WebSocket handshake upgrades for the [MockWebServer].
 class WebSocketHandler {

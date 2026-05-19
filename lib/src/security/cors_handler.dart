@@ -19,8 +19,19 @@ class CorsHandler extends MockHttpServerMiddleware {
   /// Creates a [CorsHandler] middleware configurations.
   const CorsHandler({
     this.allowedOrigins = const ['*'],
-    this.allowedMethods = const ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
-    this.allowedHeaders = const ['Content-Type', 'Authorization', 'X-Requested-With'],
+    this.allowedMethods = const [
+      'GET',
+      'POST',
+      'PUT',
+      'DELETE',
+      'OPTIONS',
+      'PATCH'
+    ],
+    this.allowedHeaders = const [
+      'Content-Type',
+      'Authorization',
+      'X-Requested-With'
+    ],
     this.allowCredentials = true,
   });
 
@@ -32,7 +43,7 @@ class CorsHandler extends MockHttpServerMiddleware {
       final response = MockResponse()
           .setStatusCode(204) // No Content for successful preflight
           .setBody('');
-      
+
       headers.forEach((name, value) {
         response.setHeader(name, value);
       });
@@ -44,7 +55,8 @@ class CorsHandler extends MockHttpServerMiddleware {
   }
 
   @override
-  Future<MockResponse> onResponse(RecordedRequest request, MockResponse response) async {
+  Future<MockResponse> onResponse(
+      RecordedRequest request, MockResponse response) async {
     // Append standard CORS headers to other outgoing server responses
     final headers = _corsHeaders(request);
     headers.forEach((name, value) {
@@ -57,7 +69,9 @@ class CorsHandler extends MockHttpServerMiddleware {
     final clientOrigin = request.headers['origin'] ?? '*';
     final origin = allowedOrigins.contains('*')
         ? clientOrigin
-        : (allowedOrigins.contains(clientOrigin) ? clientOrigin : allowedOrigins.first);
+        : (allowedOrigins.contains(clientOrigin)
+            ? clientOrigin
+            : allowedOrigins.first);
 
     return {
       'Access-Control-Allow-Origin': origin,

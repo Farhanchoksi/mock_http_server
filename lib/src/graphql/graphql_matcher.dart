@@ -16,10 +16,12 @@ class GraphQLDispatcher implements Dispatcher {
   GraphQLDispatcher();
 
   /// Registers a mocked GraphQL query handler by [operationName].
-  void query(String operationName, RouteHandler handler) => register(operationName, handler);
+  void query(String operationName, RouteHandler handler) =>
+      register(operationName, handler);
 
   /// Registers a mocked GraphQL mutation handler by [operationName].
-  void mutate(String operationName, RouteHandler handler) => register(operationName, handler);
+  void mutate(String operationName, RouteHandler handler) =>
+      register(operationName, handler);
 
   /// Registers a general GraphQL handler for a given [operationName].
   void register(String operationName, RouteHandler handler) {
@@ -40,10 +42,10 @@ class GraphQLDispatcher implements Dispatcher {
   @override
   FutureOr<MockResponse> dispatch(RecordedRequest request) async {
     final gql = request.graphQL;
-    
+
     if (gql == null || gql.operationName == null) {
       if (_fallbackResponse != null) return _fallbackResponse!;
-      
+
       return MockResponse()
           .setStatusCode(400)
           .setHeader('Content-Type', 'application/json')

@@ -5,7 +5,7 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 void main() async {
   print('=== Running MockForge WebSocket Frame Rate Benchmark ===');
   final server = MockWebServer();
-  
+
   server.webSocketHandler.register('/bench', (conn) {
     conn.stream.listen((msg) {
       conn.send('reply:$msg');

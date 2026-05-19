@@ -30,7 +30,8 @@ class SnapshotTester {
 
     if (!file.existsSync()) {
       // Auto-generate snapshot file on first execution
-      file.writeAsStringSync(const JsonEncoder.withIndent('  ').convert(currentData));
+      file.writeAsStringSync(
+          const JsonEncoder.withIndent('  ').convert(currentData));
       return true;
     }
 
@@ -40,7 +41,8 @@ class SnapshotTester {
 
     final match = cachedData['method'] == currentData['method'] &&
         cachedData['path'] == currentData['path'] &&
-        _mapEquals(cachedData['query'] as Map<dynamic, dynamic>, currentData['query'] as Map<dynamic, dynamic>) &&
+        _mapEquals(cachedData['query'] as Map<dynamic, dynamic>,
+            currentData['query'] as Map<dynamic, dynamic>) &&
         cachedData['body'] == currentData['body'];
 
     if (!match) {

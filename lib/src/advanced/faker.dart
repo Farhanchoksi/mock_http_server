@@ -7,12 +7,24 @@ class MockFaker {
   static final Random _random = Random(42); // Seeded for deterministic testing
 
   static const List<String> _names = [
-    'Alice Smith', 'Bob Jones', 'Charlie Brown', 'Diana Prince', 'Evan Wright',
-    'Fiona Gallagher', 'George Clooney', 'Hannah Abbott', 'Ian Malcolm', 'Jane Doe'
+    'Alice Smith',
+    'Bob Jones',
+    'Charlie Brown',
+    'Diana Prince',
+    'Evan Wright',
+    'Fiona Gallagher',
+    'George Clooney',
+    'Hannah Abbott',
+    'Ian Malcolm',
+    'Jane Doe'
   ];
 
   static const List<String> _domains = [
-    'example.com', 'mockforge.dev', 'testmail.org', 'gmail.com', 'yahoo.com'
+    'example.com',
+    'mockforge.dev',
+    'testmail.org',
+    'gmail.com',
+    'yahoo.com'
   ];
 
   /// Generates a realistic person's name.
@@ -47,7 +59,9 @@ class MockFaker {
       'name': name(),
       'email': email(),
       'phone': phone(),
-      'createdAt': DateTime.now().subtract(Duration(days: _random.nextInt(365))).toIso8601String(),
+      'createdAt': DateTime.now()
+          .subtract(Duration(days: _random.nextInt(365)))
+          .toIso8601String(),
       'isActive': _random.nextBool(),
     };
   }

@@ -17,7 +17,9 @@ abstract class MockHttpServerMiddleware {
 
   /// Invoked after the dispatcher resolves the response, but before it is sent to the client.
   /// Allows transforming the resolved [response] or injecting custom headers.
-  FutureOr<MockResponse> onResponse(RecordedRequest request, MockResponse response) => response;
+  FutureOr<MockResponse> onResponse(
+          RecordedRequest request, MockResponse response) =>
+      response;
 }
 
 /// Thrown by middlewares to halt the request pipeline and return a custom response immediately.

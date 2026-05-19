@@ -26,7 +26,7 @@ class RateLimiter extends MockHttpServerMiddleware {
     final now = DateTime.now().millisecondsSinceEpoch;
 
     final history = _clients.putIfAbsent(clientIp, () => Queue<int>());
-    
+
     // Purge requests outside the active sliding window
     final boundary = now - window.inMilliseconds;
     while (history.isNotEmpty && history.first < boundary) {
@@ -34,13 +34,16 @@ class RateLimiter extends MockHttpServerMiddleware {
     }
 
     if (history.length >= maxRequests) {
-      final retryAfterSeconds = (window.inSeconds - ((now - history.first) ~/ 1000)).clamp(1, window.inSeconds);
-      
+      final retryAfterSeconds =
+          (window.inSeconds - ((now - history.first) ~/ 1000))
+              .clamp(1, window.inSeconds);
+
       final response = MockResponse()
           .setStatusCode(429)
           .setHeader('Content-Type', 'application/json')
           .setHeader('Retry-After', retryAfterSeconds.toString())
-          .setBody('{"error": "Too many requests. Limit exceeded.", "retry_after": $retryAfterSeconds}');
+          .setBody(
+              '{"error": "Too many requests. Limit exceeded.", "retry_after": $retryAfterSeconds}');
 
       throw MiddlewareResponseException(response);
     }

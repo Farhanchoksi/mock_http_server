@@ -42,7 +42,7 @@ class QueueDispatcher implements Dispatcher {
     if (_queue.isNotEmpty) {
       return _queue.removeFirst();
     }
-    
+
     if (_defaultResponse != null) {
       return _defaultResponse!;
     }

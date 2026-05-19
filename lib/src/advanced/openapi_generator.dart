@@ -15,7 +15,8 @@ class OpenApiMockGenerator {
       if (pathItem is! Map) return;
 
       // OpenAPI paths can use braces (e.g. /users/{id}). Convert to MockForge style /users/:id
-      final normalizedPath = path.replaceAllMapped(RegExp(r'\{([a-zA-Z0-9_]+)\}'), (match) {
+      final normalizedPath =
+          path.replaceAllMapped(RegExp(r'\{([a-zA-Z0-9_]+)\}'), (match) {
         return ':${match.group(1)}';
       });
 
@@ -24,22 +25,28 @@ class OpenApiMockGenerator {
 
         final method = methodKey.toString();
         final uppercaseMethod = method.toUpperCase();
-        final responses = methodItem['responses'] as Map<String, dynamic>? ?? const {};
+        final responses =
+            methodItem['responses'] as Map<String, dynamic>? ?? const {};
 
         // Find a default or successful response (typically 200 or 201)
         final successKey = responses.keys.firstWhere(
           (k) => k.startsWith('2'),
-          orElse: () => responses.keys.isNotEmpty ? responses.keys.first : '200',
+          orElse: () =>
+              responses.keys.isNotEmpty ? responses.keys.first : '200',
         );
 
-        final responseSpec = responses[successKey] as Map<String, dynamic>? ?? const {};
-        final content = responseSpec['content'] as Map<String, dynamic>? ?? const {};
-        final jsonContent = content['application/json'] as Map<String, dynamic>? ?? const {};
+        final responseSpec =
+            responses[successKey] as Map<String, dynamic>? ?? const {};
+        final content =
+            responseSpec['content'] as Map<String, dynamic>? ?? const {};
+        final jsonContent =
+            content['application/json'] as Map<String, dynamic>? ?? const {};
 
         // Extract pre-packaged example payload if present
         dynamic bodyPayload = jsonContent['example'] ?? jsonContent['examples'];
         if (bodyPayload == null && jsonContent.containsKey('schema')) {
-          bodyPayload = _generateFromSchema(jsonContent['schema'] as Map<String, dynamic>);
+          bodyPayload = _generateFromSchema(
+              jsonContent['schema'] as Map<String, dynamic>);
         }
 
         final statusCode = int.tryParse(successKey) ?? 200;
@@ -84,7 +91,8 @@ class OpenApiMockGenerator {
   static dynamic _generateFromSchema(Map<String, dynamic> schema) {
     final type = schema['type'] as String?;
     if (type == 'object') {
-      final properties = schema['properties'] as Map<String, dynamic>? ?? const {};
+      final properties =
+          schema['properties'] as Map<String, dynamic>? ?? const {};
       final result = <String, dynamic>{};
       properties.forEach((key, prop) {
         if (prop is Map) {

@@ -24,7 +24,8 @@ class AuthMiddleware extends MockHttpServerMiddleware {
   factory AuthMiddleware.bearer(String token) {
     return AuthMiddleware(
       validator: (req) {
-        final authHeader = req.headers['authorization'] ?? req.headers['Authorization'] ?? '';
+        final authHeader =
+            req.headers['authorization'] ?? req.headers['Authorization'] ?? '';
         return authHeader == 'Bearer $token';
       },
     );
@@ -34,7 +35,9 @@ class AuthMiddleware extends MockHttpServerMiddleware {
   factory AuthMiddleware.apiKey(String headerName, String expectedValue) {
     return AuthMiddleware(
       validator: (req) {
-        final val = req.headers[headerName] ?? req.headers[headerName.toLowerCase()] ?? '';
+        final val = req.headers[headerName] ??
+            req.headers[headerName.toLowerCase()] ??
+            '';
         return val == expectedValue;
       },
     );
@@ -47,7 +50,8 @@ class AuthMiddleware extends MockHttpServerMiddleware {
           MockResponse()
               .setStatusCode(401)
               .setHeader('Content-Type', 'application/json')
-              .setBody('{"error": "Unauthorized", "message": "Access denied due to invalid credentials."}');
+              .setBody(
+                  '{"error": "Unauthorized", "message": "Access denied due to invalid credentials."}');
 
       throw MiddlewareResponseException(failResponse);
     }

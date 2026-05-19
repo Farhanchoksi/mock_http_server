@@ -105,11 +105,13 @@ void main() {
 
       final client = http.Client();
       try {
-        final res1 = await client.post(Uri.parse('${server.url}items/123/edit'));
+        final res1 =
+            await client.post(Uri.parse('${server.url}items/123/edit'));
         expect(res1.statusCode, 200);
         expect(res1.body, 'Edited');
 
-        final res2 = await client.post(Uri.parse('${server.url}items/abc/edit'));
+        final res2 =
+            await client.post(Uri.parse('${server.url}items/abc/edit'));
         expect(res2.statusCode, 404);
       } finally {
         client.close();
@@ -130,7 +132,8 @@ void main() {
 
     test('API Key authentication middleware rejection', () async {
       server.addMiddleware(AuthMiddleware.apiKey('X-API-KEY', 'secret'));
-      server.enqueue(MockResponse().setStatusCode(200).setBody('Authenticated'));
+      server
+          .enqueue(MockResponse().setStatusCode(200).setBody('Authenticated'));
       await server.start();
 
       final client = http.Client();
@@ -140,11 +143,13 @@ void main() {
         expect(res1.statusCode, 401);
 
         // Invalid key
-        final res2 = await client.get(Uri.parse(server.url), headers: {'X-API-KEY': 'wrong'});
+        final res2 = await client
+            .get(Uri.parse(server.url), headers: {'X-API-KEY': 'wrong'});
         expect(res2.statusCode, 401);
 
         // Valid key
-        final res3 = await client.get(Uri.parse(server.url), headers: {'X-API-KEY': 'secret'});
+        final res3 = await client
+            .get(Uri.parse(server.url), headers: {'X-API-KEY': 'secret'});
         expect(res3.statusCode, 200);
         expect(res3.body, 'Authenticated');
       } finally {
@@ -162,7 +167,8 @@ void main() {
         final res1 = await client.get(Uri.parse(server.url));
         expect(res1.statusCode, 401);
 
-        final res2 = await client.get(Uri.parse(server.url), headers: {'Authorization': 'Bearer session-123'});
+        final res2 = await client.get(Uri.parse(server.url),
+            headers: {'Authorization': 'Bearer session-123'});
         expect(res2.statusCode, 200);
       } finally {
         client.close();
@@ -276,7 +282,7 @@ void main() {
 
       router.get('/sse', (request) {
         final controller = StreamController<SseEvent>();
-        
+
         controller.add(const SseEvent(event: 'ping', data: 'first'));
         controller.add(const SseEvent(event: 'ping', data: 'second'));
         controller.close();
@@ -290,7 +296,7 @@ void main() {
         final response = await client.send(request);
 
         expect(response.headers['content-type'], contains('text/event-stream'));
-        
+
         final bodyString = await response.stream.bytesToString();
         expect(bodyString, contains('event: ping'));
         expect(bodyString, contains('data: first'));
@@ -335,9 +341,7 @@ void main() {
       // 1000 bytes. At 2000 B/s, it should take at least ~300-500ms to download completely
       final largeData = 'x' * 1000;
       server.enqueue(
-        MockResponse()
-            .setBody(largeData)
-            .throttle(2000), // 2 KB/s
+        MockResponse().setBody(largeData).throttle(2000), // 2 KB/s
       );
 
       final stopwatch = Stopwatch()..start();
@@ -372,24 +376,24 @@ void main() {
     test('Secure HTTPS loopback server handshake', () async {
       final server = MockWebServer();
       final context = TlsManager.localhostSecurityContext;
-      
+
       await server.start(securityContext: context);
       expect(server.url, startsWith('https://'));
 
       // Use a custom HttpClient that bypasses self-signed certificate rejections
       final ioClient = HttpClient()
         ..badCertificateCallback = (cert, host, port) => true;
-      
+
       final request = await ioClient.getUrl(Uri.parse(server.url));
-      
+
       server.enqueue(MockResponse().setBody('Secure Connection'));
-      
+
       final response = await request.close();
       final body = await response.transform(utf8.decoder).join();
-      
+
       expect(response.statusCode, 200);
       expect(body, 'Secure Connection');
-      
+
       await server.shutdown();
     });
   });
@@ -420,13 +424,17 @@ void main() {
         final resOptions = await client.send(requestOptions);
 
         expect(resOptions.statusCode, 204);
-        expect(resOptions.headers['access-control-allow-origin'], 'https://example.com');
-        expect(resOptions.headers['access-control-allow-methods'], contains('GET'));
+        expect(resOptions.headers['access-control-allow-origin'],
+            'https://example.com');
+        expect(resOptions.headers['access-control-allow-methods'],
+            contains('GET'));
 
         // 2. Test standard response appending CORS headers
-        final resGet = await client.get(Uri.parse(server.url), headers: {'origin': 'https://example.com'});
+        final resGet = await client.get(Uri.parse(server.url),
+            headers: {'origin': 'https://example.com'});
         expect(resGet.statusCode, 200);
-        expect(resGet.headers['access-control-allow-origin'], 'https://example.com');
+        expect(resGet.headers['access-control-allow-origin'],
+            'https://example.com');
       } finally {
         client.close();
       }
@@ -438,7 +446,8 @@ void main() {
         maxRequests: 2,
         window: const Duration(seconds: 10),
       ));
-      server.defaultResponse(MockResponse().setStatusCode(200).setBody('Allowed'));
+      server.defaultResponse(
+          MockResponse().setStatusCode(200).setBody('Allowed'));
 
       final client = http.Client();
       try {
@@ -466,13 +475,16 @@ void main() {
         expect(res1.statusCode, 401);
 
         // Expired or bad token
-        final res2 = await client.get(Uri.parse(server.url), headers: {'Authorization': 'Bearer bad_jwt'});
+        final res2 = await client.get(Uri.parse(server.url),
+            headers: {'Authorization': 'Bearer bad_jwt'});
         expect(res2.statusCode, 401);
 
         // Valid JWT payload (base64 encoded {"iss": "issuer-test", "exp": 9999999999})
-        final payload = base64Url.encode(utf8.encode('{"iss": "issuer-test", "exp": 9999999999}'));
+        final payload = base64Url
+            .encode(utf8.encode('{"iss": "issuer-test", "exp": 9999999999}'));
         final validToken = 'header.$payload.signature';
-        final res3 = await client.get(Uri.parse(server.url), headers: {'Authorization': 'Bearer $validToken'});
+        final res3 = await client.get(Uri.parse(server.url),
+            headers: {'Authorization': 'Bearer $validToken'});
         expect(res3.statusCode, 200);
         expect(res3.body, 'Secure');
       } finally {
@@ -531,7 +543,9 @@ void main() {
       });
 
       final validData = {'username': 'Alice', 'age': 30};
-      final invalidData = {'username': 42}; // Missing age, username type mismatch
+      final invalidData = {
+        'username': 42
+      }; // Missing age, username type mismatch
 
       expect(validator.validate(validData), isTrue);
       expect(validator.validate(invalidData), isFalse);
@@ -549,11 +563,12 @@ void main() {
 
     test('RequestMatcher and expectRequest assertion verification', () async {
       server.enqueue(MockResponse().setStatusCode(200));
-      
+
       final client = http.Client();
       try {
-        await client.get(Uri.parse('${server.url}profile?search=active'), headers: {'X-Custom': 'secret'});
-        
+        await client.get(Uri.parse('${server.url}profile?search=active'),
+            headers: {'X-Custom': 'secret'});
+
         final matcher = const RequestMatcher(
           method: 'GET',
           path: '/profile',
@@ -570,7 +585,8 @@ void main() {
     test('Dio Interceptor client adapter redirection', () async {
       final dio = Dio();
       dio.httpClientAdapter = MockHttpServerDioAdapter(server);
-      server.enqueue(MockResponse().setStatusCode(200).setBody('Redirection OK'));
+      server
+          .enqueue(MockResponse().setStatusCode(200).setBody('Redirection OK'));
 
       final res = await dio.get<String>('https://some-remote-api.com/users');
       expect(res.statusCode, 200);

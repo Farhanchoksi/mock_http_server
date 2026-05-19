@@ -11,7 +11,7 @@ class MockHttpServerDioAdapter implements HttpClientAdapter {
 
   /// If true, rewrites all absolute URLs to redirect to the mock server loopback.
   final bool redirectAll;
-  
+
   final HttpClientAdapter _delegate = IOHttpClientAdapter();
 
   /// Creates a [MockHttpServerDioAdapter].
@@ -24,12 +24,17 @@ class MockHttpServerDioAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) {
     final originalUri = options.uri;
-    
+
     // Redirect relative path routes, localhost calls, or all requests to loopback
-    if (redirectAll || !originalUri.isAbsolute || originalUri.host == 'localhost' || originalUri.host == '127.0.0.1') {
-      final cleanPath = originalUri.path.startsWith('/') ? originalUri.path.substring(1) : originalUri.path;
+    if (redirectAll ||
+        !originalUri.isAbsolute ||
+        originalUri.host == 'localhost' ||
+        originalUri.host == '127.0.0.1') {
+      final cleanPath = originalUri.path.startsWith('/')
+          ? originalUri.path.substring(1)
+          : originalUri.path;
       final query = originalUri.hasQuery ? '?${originalUri.query}' : '';
-      
+
       options.path = '${server.url}$cleanPath$query';
     }
 

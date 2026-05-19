@@ -44,7 +44,8 @@ class MockRoute {
   }
 
   bool _matchPathTemplate(String template, String path) {
-    final templateSegments = template.split('/').where((s) => s.isNotEmpty).toList();
+    final templateSegments =
+        template.split('/').where((s) => s.isNotEmpty).toList();
     final pathSegments = path.split('/').where((s) => s.isNotEmpty).toList();
 
     if (templateSegments.length != pathSegments.length) {
@@ -89,19 +90,24 @@ class RouteDispatcher implements Dispatcher {
   }
 
   /// Registers a GET route.
-  void get(Pattern pathPattern, RouteHandler handler) => register('GET', pathPattern, handler);
+  void get(Pattern pathPattern, RouteHandler handler) =>
+      register('GET', pathPattern, handler);
 
   /// Registers a POST route.
-  void post(Pattern pathPattern, RouteHandler handler) => register('POST', pathPattern, handler);
+  void post(Pattern pathPattern, RouteHandler handler) =>
+      register('POST', pathPattern, handler);
 
   /// Registers a PUT route.
-  void put(Pattern pathPattern, RouteHandler handler) => register('PUT', pathPattern, handler);
+  void put(Pattern pathPattern, RouteHandler handler) =>
+      register('PUT', pathPattern, handler);
 
   /// Registers a DELETE route.
-  void delete(Pattern pathPattern, RouteHandler handler) => register('DELETE', pathPattern, handler);
+  void delete(Pattern pathPattern, RouteHandler handler) =>
+      register('DELETE', pathPattern, handler);
 
   /// Registers a PATCH route.
-  void patch(Pattern pathPattern, RouteHandler handler) => register('PATCH', pathPattern, handler);
+  void patch(Pattern pathPattern, RouteHandler handler) =>
+      register('PATCH', pathPattern, handler);
 
   /// Sets a fallback response if no routes match the incoming request.
   set fallbackResponse(MockResponse? response) {
@@ -144,7 +150,8 @@ extension PathParamsExtension on RecordedRequest {
   /// For path `/users/42` and template `/users/:id`, this returns `{'id': '42'}`.
   Map<String, String> pathParameters(String template) {
     final params = <String, String>{};
-    final templateSegments = template.split('/').where((s) => s.isNotEmpty).toList();
+    final templateSegments =
+        template.split('/').where((s) => s.isNotEmpty).toList();
     final pathSegments = path.split('/').where((s) => s.isNotEmpty).toList();
 
     if (templateSegments.length != pathSegments.length) {

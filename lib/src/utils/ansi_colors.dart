@@ -11,7 +11,7 @@ class AnsiColors {
   static const String magenta = '\x1B[35m';
   static const String cyan = '\x1B[36m';
   static const String white = '\x1B[37m';
-  
+
   static const String bold = '\x1B[1m';
   static const String dim = '\x1B[2m';
 

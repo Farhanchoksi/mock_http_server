@@ -31,7 +31,7 @@ class GraphQLRequest {
       if (body is Map) {
         final query = body['query'] as String?;
         String? opName = body['operationName'] as String?;
-        
+
         final variables = body['variables'] is Map
             ? Map<String, dynamic>.from(body['variables'] as Map)
             : const <String, dynamic>{};

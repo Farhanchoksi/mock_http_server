@@ -30,7 +30,9 @@ class LoggingMiddleware extends MockHttpServerMiddleware {
 
   @override
   FutureOr<RecordedRequest> onRequest(RecordedRequest request) {
-    final timestamp = AnsiColors.colorize('[${DateTime.now().toLocal().toIso8601String().substring(11, 23)}]', AnsiColors.dim);
+    final timestamp = AnsiColors.colorize(
+        '[${DateTime.now().toLocal().toIso8601String().substring(11, 23)}]',
+        AnsiColors.dim);
     final method = AnsiColors.colorizeMethod(request.method);
     final path = AnsiColors.colorize(request.path, AnsiColors.bold);
 
@@ -46,17 +48,20 @@ class LoggingMiddleware extends MockHttpServerMiddleware {
   }
 
   @override
-  FutureOr<MockResponse> onResponse(RecordedRequest request, MockResponse response) {
+  FutureOr<MockResponse> onResponse(
+      RecordedRequest request, MockResponse response) {
     final status = AnsiColors.colorizeStatus(response.statusCode);
     final method = AnsiColors.colorizeMethod(request.method);
     final path = AnsiColors.colorize(request.path, AnsiColors.bold);
 
     String flags = '';
     if (response.delay != null) {
-      flags += AnsiColors.colorize(' [delay: ${response.delay!.inMilliseconds}ms]', AnsiColors.yellow);
+      flags += AnsiColors.colorize(
+          ' [delay: ${response.delay!.inMilliseconds}ms]', AnsiColors.yellow);
     }
     if (response.throttleBandwidth != null) {
-      flags += AnsiColors.colorize(' [throttle: ${response.throttleBandwidth} B/s]', AnsiColors.magenta);
+      flags += AnsiColors.colorize(
+          ' [throttle: ${response.throttleBandwidth} B/s]', AnsiColors.magenta);
     }
     if (response.disconnect) {
       flags += AnsiColors.colorize(' [force disconnect]', AnsiColors.red);

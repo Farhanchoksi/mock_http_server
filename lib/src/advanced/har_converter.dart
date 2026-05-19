@@ -17,7 +17,9 @@ class HarConverter {
 
     for (int i = 0; i < requests.length; i++) {
       final req = requests[i];
-      final res = i < responses.length ? responses[i] : MockResponse().setStatusCode(200);
+      final res = i < responses.length
+          ? responses[i]
+          : MockResponse().setStatusCode(200);
 
       entries.add({
         'startedDateTime': req.timestamp.toIso8601String(),
@@ -26,8 +28,12 @@ class HarConverter {
           'method': req.method,
           'url': req.uri.toString(),
           'httpVersion': 'HTTP/1.1',
-          'headers': req.headers.entries.map((e) => {'name': e.key, 'value': e.value}).toList(),
-          'queryString': req.uri.queryParameters.entries.map((e) => {'name': e.key, 'value': e.value}).toList(),
+          'headers': req.headers.entries
+              .map((e) => {'name': e.key, 'value': e.value})
+              .toList(),
+          'queryString': req.uri.queryParameters.entries
+              .map((e) => {'name': e.key, 'value': e.value})
+              .toList(),
           'headersSize': -1,
           'bodySize': req.body.length,
           if (req.body.isNotEmpty)
@@ -40,10 +46,14 @@ class HarConverter {
           'status': res.statusCode,
           'statusText': 'OK',
           'httpVersion': 'HTTP/1.1',
-          'headers': res.headers.entries.expand((entry) => entry.value.map((v) => {'name': entry.key, 'value': v})).toList(),
+          'headers': res.headers.entries
+              .expand((entry) =>
+                  entry.value.map((v) => {'name': entry.key, 'value': v}))
+              .toList(),
           'content': {
             'size': res.body?.length ?? 0,
-            'mimeType': res.headers['content-type']?.first ?? 'application/json',
+            'mimeType':
+                res.headers['content-type']?.first ?? 'application/json',
             'text': res.body != null ? utf8.decode(res.body!) : '',
           },
           'redirectURL': '',
@@ -81,10 +91,8 @@ class HarConverter {
       final status = resData['status'] as int;
       final content = resData['content'] as Map<String, dynamic>;
       final bodyText = content['text'] as String? ?? '';
-      
-      final mockRes = MockResponse()
-          .setStatusCode(status)
-          .setBody(bodyText);
+
+      final mockRes = MockResponse().setStatusCode(status).setBody(bodyText);
 
       final headers = resData['headers'] as List?;
       if (headers != null) {

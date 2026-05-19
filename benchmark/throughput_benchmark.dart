@@ -24,7 +24,8 @@ void main() async {
     final seconds = stopwatch.elapsedMilliseconds / 1000.0;
     final rps = totalRequests / seconds;
 
-    print('Processed $totalRequests requests in ${seconds.toStringAsFixed(3)}s');
+    print(
+        'Processed $totalRequests requests in ${seconds.toStringAsFixed(3)}s');
     print('Throughput: ${rps.toStringAsFixed(1)} Requests/Second');
   } finally {
     client.close();

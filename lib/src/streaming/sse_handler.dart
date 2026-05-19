@@ -37,7 +37,7 @@ class SseEvent {
     if (retry != null) {
       buffer.write('retry: ${retry!.inMilliseconds}\n');
     }
-    
+
     // Multiple line data formatting
     for (final line in data.split('\n')) {
       buffer.write('data: $line\n');

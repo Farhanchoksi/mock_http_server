@@ -25,7 +25,8 @@ class RequestMatcher {
   /// Returns `true` if the [request] matches all configured rules.
   bool matches(RecordedRequest request) {
     final method = _method;
-    if (method != null && request.method.toUpperCase() != method.toUpperCase()) {
+    if (method != null &&
+        request.method.toUpperCase() != method.toUpperCase()) {
       return false;
     }
 
